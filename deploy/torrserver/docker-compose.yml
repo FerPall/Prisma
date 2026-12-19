@@ -1,0 +1,12 @@
+services:
+  torrserver:
+    image: ghcr.io/yourok/torrserver:latest
+    container_name: prisma-torrserver
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./data:/opt/ts/config
+    environment:
+      - TS_PORT=8090
+      - TS_HTTPAUTH=0
